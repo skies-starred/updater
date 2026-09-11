@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "A simple mod update checker.",
+  "authors": [
+    "Starred"
+  ],
+  "contact": {},
+  "license": "BSD 3-Clause",
+  "environment": "client",
+  "depends": {
+    "fabricloader": ">=0.19",
+    "fabric-api": "*",
+    "minecraft": "${minecraft}"
+  },
+  "entrypoints": {
+    "client": [
+      {
+        "value": "foo.starred.updater.Main",
+        "adapter": "kotlin"
+      }
+    ]
+  },
+  "custom": {
+    "modmenu": {
+      "update_checker": false,
+      "badges": ["library"]
+    }
+  }
+}
