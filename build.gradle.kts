@@ -23,8 +23,8 @@ dependencies {
 
     localRuntime(libs.devauth)
 
-    implementation(lib["cascade"])
-    implementation(lib["snowbird"])
+    localImplementation(lib["cascade"])
+    localImplementation(lib["snowbird"])
     implementation(lib["fabric-api"])
 
     implementation(libs.kommand)
@@ -91,6 +91,13 @@ tasks {
         into(rootProject.layout.buildDirectory.file("libs/${mod("version")}"))
         dependsOn("build")
     }
+}
+
+fun DependencyHandlerScope.localImplementation(dep: Any, config: ExternalModuleDependency.() -> Unit = {}) {
+    val d = create((dep as? Provider<*>)?.get() ?: dep) as ExternalModuleDependency
+    d.config()
+    compileOnly(d)
+    localRuntime(d)
 }
 
 operator fun VersionCatalog.get(name: String): Provider<MinimalExternalModuleDependency> {
