@@ -1,0 +1,5 @@
+[versions]
+id = "updater"
+name = "Updater"
+version = "1.0.6"
+group = "foo.starred"

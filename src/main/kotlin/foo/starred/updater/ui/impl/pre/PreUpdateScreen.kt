@@ -12,6 +12,7 @@ import foo.starred.cascade.constraints.impl.size.MixedSizeConstraint
 import foo.starred.cascade.constraints.impl.size.PercentSizeConstraint
 import foo.starred.cascade.effects.impl.OutlineEffect
 import foo.starred.cascade.events.impl.MouseEvent
+import foo.starred.cascade.graphics.geometry.CascadeGeometricColor
 import foo.starred.cascade.graphics.geometry.CascadeGeometricRadius
 import foo.starred.cascade.graphics.geometry.CascadeGeometricResolution
 import foo.starred.cascade.primitives.base.impl.IPrimitiveElement
@@ -44,11 +45,11 @@ internal class PreUpdateScreen(
         val main = roundedRectangle {
             position = CenterPositionConstraint()
             size = FixedSizeConstraint(650f, 350f)
-            color = Mocha.Crust.argb
+            color = CascadeGeometricColor(Mocha.Crust.argb)
             radius = CascadeGeometricRadius(8f)
 
             effect(OutlineEffect {
-                color = Mocha.Surface0.argb
+                color = CascadeGeometricColor(Mocha.Surface0.argb)
                 inset = false
             })
 
@@ -58,11 +59,11 @@ internal class PreUpdateScreen(
         val header = roundedRectangle {
             position = FixedPositionConstraint(0f, 0f)
             size = FixedSizeConstraint(650f, 32f)
-            color = Mocha.Mantle.argb
+            color = CascadeGeometricColor(Mocha.Mantle.argb)
             radius = CascadeGeometricRadius(8f, 8f, 0f, 0f)
 
             effect(OutlineEffect {
-                color = Mocha.Surface0.argb
+                color = CascadeGeometricColor(Mocha.Surface0.argb)
                 inset = false
             })
 
@@ -72,18 +73,18 @@ internal class PreUpdateScreen(
                 text = "<bold><${Mocha.Lavender.argb}>Mod Updates".parse()
                 textSize = 14f
                 position = AlignPositionConstraint(PositionAlignment.START, PositionAlignment.CENTER, 14f, 0f)
-                color = Mocha.Lavender.argb
+                color = CascadeGeometricColor(Mocha.Lavender.argb)
             })
         }
 
         val left = roundedRectangle {
             position = AnchorPositionConstraint({ header }, PositionAnchor.BELOW, 0f, 0f)
             size = FixedSizeConstraint(414f, 318f)
-            color = Mocha.Crust.argb
+            color = CascadeGeometricColor(Mocha.Crust.argb)
             radius = CascadeGeometricRadius(0f, 0f, 8f, 0f)
 
             effect(OutlineEffect {
-                color = Mocha.Surface0.argb
+                color = CascadeGeometricColor(Mocha.Surface0.argb)
                 inset = false
             })
 
@@ -105,11 +106,11 @@ internal class PreUpdateScreen(
             val card = roundedRectangle {
                 position = if (last == null) FixedPositionConstraint(7f, 1f) else AnchorPositionConstraint({ last }, PositionAnchor.BELOW, 0f, 10f)
                 size = FixedSizeConstraint(384f, 41f + i0)
-                color = Mocha.Base.argb
+                color = CascadeGeometricColor(Mocha.Base.argb)
                 radius = CascadeGeometricRadius(5f)
 
                 effect(OutlineEffect {
-                    color = Mocha.Surface0.argb
+                    color = CascadeGeometricColor(Mocha.Surface0.argb)
                     inset = false
                 })
 
@@ -139,7 +140,7 @@ internal class PreUpdateScreen(
             roundedRectangle {
                 position = FixedPositionConstraint(0f, 24f)
                 size = MixedSizeConstraint(PercentSizeConstraint(100f, 0f), FixedSizeConstraint(0f, 1f))
-                color = Mocha.Surface0.argb
+                color = CascadeGeometricColor(Mocha.Surface0.argb)
 
                 attach(card)
             }
@@ -154,7 +155,7 @@ internal class PreUpdateScreen(
                     texts = lines
                     textSize = 8.5f
                     position = FixedPositionConstraint(8f, 8f)
-                    color = Mocha.Text.argb
+                    color = CascadeGeometricColor(Mocha.Text.argb)
                 })
             }
 
@@ -173,11 +174,11 @@ internal class PreUpdateScreen(
         val right = roundedRectangle {
             position = AnchorPositionConstraint({ left }, PositionAnchor.RIGHT, 0f, 0f)
             size = FixedSizeConstraint(236f, 318f)
-            color = Mocha.Mantle.argb
+            color = CascadeGeometricColor(Mocha.Mantle.argb)
             radius = CascadeGeometricRadius(0f, 0f, 0f, 8f)
 
             effect(OutlineEffect {
-                color = Mocha.Surface0.argb
+                color = CascadeGeometricColor(Mocha.Surface0.argb)
                 inset = false
             })
 
@@ -187,11 +188,11 @@ internal class PreUpdateScreen(
         roundedRectangle {
             position = FixedPositionConstraint(8f, 8f)
             size = FixedSizeConstraint(220f, 24f)
-            color = Mocha.Base.argb
+            color = CascadeGeometricColor(Mocha.Base.argb)
             radius = CascadeGeometricRadius(5f)
 
             effect(OutlineEffect {
-                color = Mocha.Surface0.argb
+                color = CascadeGeometricColor(Mocha.Surface0.argb)
                 inset = false
             })
 
@@ -207,11 +208,11 @@ internal class PreUpdateScreen(
         roundedRectangle {
             position = FixedPositionConstraint(8f, 38f)
             size = FixedSizeConstraint(220f, 26f)
-            color = Mocha.Base.argb
+            color = CascadeGeometricColor(Mocha.Base.argb)
             radius = CascadeGeometricRadius(5f)
 
             effect(OutlineEffect {
-                color = Mocha.Green.withAlpha(0.6f)
+                color = CascadeGeometricColor(Mocha.Green.withAlpha(0.6f))
                 inset = false
             })
 
@@ -224,21 +225,16 @@ internal class PreUpdateScreen(
                 val futures = updates.map { UpdateDownloader.get(it) }
                 CompletableFuture.allOf(*futures.toTypedArray()).thenAccept {
                     downloading = false
-                    val success = futures.all { runCatching { it.join() }.getOrDefault(false) }
-                    update.text = if (success) {
-                        "<${Mocha.Green.argb}>Downloaded! (Restart)".parse()
-                    } else {
-                        "<${Mocha.Red.argb}>Download Failed!".parse()
-                    }
+                    update.text = if (futures.all { runCatching { it.join() }.getOrDefault(false) }) "<${Mocha.Green.argb}>Downloaded! (Restart)".parse() else "<${Mocha.Red.argb}>Download Failed!".parse()
                 }
             }
 
             on<MouseEvent.Move.Enter> {
-                animateColor(Mocha.Surface0.argb, 0.15f)
+                animateColor(CascadeGeometricColor(Mocha.Surface0.argb), 0.15f)
             }
 
             on<MouseEvent.Move.Exit> {
-                animateColor(Mocha.Base.argb, 0.15f)
+                animateColor(CascadeGeometricColor(Mocha.Base.argb), 0.15f)
             }
 
             attach(right)
@@ -255,11 +251,11 @@ internal class PreUpdateScreen(
         roundedRectangle {
             position = FixedPositionConstraint(8f, 70f)
             size = FixedSizeConstraint(220f, 24f)
-            color = Mocha.Base.argb
+            color = CascadeGeometricColor(Mocha.Base.argb)
             radius = CascadeGeometricRadius(5f)
 
             effect(OutlineEffect {
-                color = Mocha.Peach.withAlpha(0.4f)
+                color = CascadeGeometricColor(Mocha.Peach.withAlpha(0.4f))
                 inset = false
             })
 
@@ -268,11 +264,11 @@ internal class PreUpdateScreen(
             }
 
             on<MouseEvent.Move.Enter> {
-                animateColor(Mocha.Surface0.argb, 0.15f)
+                animateColor(CascadeGeometricColor(Mocha.Surface0.argb), 0.15f)
             }
 
             on<MouseEvent.Move.Exit> {
-                animateColor(Mocha.Base.argb, 0.15f)
+                animateColor(CascadeGeometricColor(Mocha.Base.argb), 0.15f)
             }
 
             attach(right)
@@ -287,11 +283,11 @@ internal class PreUpdateScreen(
         roundedRectangle {
             position = FixedPositionConstraint(8f, 100f)
             size = FixedSizeConstraint(220f, 24f)
-            color = Mocha.Base.argb
+            color = CascadeGeometricColor(Mocha.Base.argb)
             radius = CascadeGeometricRadius(5f)
 
             effect(OutlineEffect {
-                color = Mocha.Red.withAlpha(0.4f)
+                color = CascadeGeometricColor(Mocha.Red.withAlpha(0.4f))
                 inset = false
             })
 
@@ -308,11 +304,11 @@ internal class PreUpdateScreen(
             }
 
             on<MouseEvent.Move.Enter> {
-                animateColor(Mocha.Surface0.argb, 0.15f)
+                animateColor(CascadeGeometricColor(Mocha.Surface0.argb), 0.15f)
             }
 
             on<MouseEvent.Move.Exit> {
-                animateColor(Mocha.Base.argb, 0.15f)
+                animateColor(CascadeGeometricColor(Mocha.Base.argb), 0.15f)
             }
 
             attach(right)
@@ -327,11 +323,11 @@ internal class PreUpdateScreen(
         roundedRectangle {
             position = FixedPositionConstraint(8f, 222f)
             size = FixedSizeConstraint(220f, 24f)
-            color = Mocha.Base.argb
+            color = CascadeGeometricColor(Mocha.Base.argb)
             radius = CascadeGeometricRadius(5f)
 
             effect(OutlineEffect {
-                color = Mocha.Surface0.argb
+                color = CascadeGeometricColor(Mocha.Surface0.argb)
                 inset = false
             })
 
@@ -340,11 +336,11 @@ internal class PreUpdateScreen(
             }
 
             on<MouseEvent.Move.Enter> {
-                animateColor(Mocha.Surface0.argb, 0.15f)
+                animateColor(CascadeGeometricColor(Mocha.Surface0.argb), 0.15f)
             }
 
             on<MouseEvent.Move.Exit> {
-                animateColor(Mocha.Base.argb, 0.15f)
+                animateColor(CascadeGeometricColor(Mocha.Base.argb), 0.15f)
             }
 
             attach(right)
@@ -359,11 +355,11 @@ internal class PreUpdateScreen(
         roundedRectangle {
             position = FixedPositionConstraint(8f, 252f)
             size = FixedSizeConstraint(220f, 24f)
-            color = Mocha.Base.argb
+            color = CascadeGeometricColor(Mocha.Base.argb)
             radius = CascadeGeometricRadius(5f)
 
             effect(OutlineEffect {
-                color = Mocha.Peach.withAlpha(0.4f)
+                color = CascadeGeometricColor(Mocha.Peach.withAlpha(0.4f))
                 inset = false
             })
 
@@ -372,11 +368,11 @@ internal class PreUpdateScreen(
             }
 
             on<MouseEvent.Move.Enter> {
-                animateColor(Mocha.Surface0.argb, 0.15f)
+                animateColor(CascadeGeometricColor(Mocha.Surface0.argb), 0.15f)
             }
 
             on<MouseEvent.Move.Exit> {
-                animateColor(Mocha.Base.argb, 0.15f)
+                animateColor(CascadeGeometricColor(Mocha.Base.argb), 0.15f)
             }
 
             attach(right)
@@ -391,11 +387,11 @@ internal class PreUpdateScreen(
         roundedRectangle {
             position = FixedPositionConstraint(8f, 282f)
             size = FixedSizeConstraint(220f, 24f)
-            color = Mocha.Base.argb
+            color = CascadeGeometricColor(Mocha.Base.argb)
             radius = CascadeGeometricRadius(5f)
 
             effect(OutlineEffect {
-                color = Mocha.Mauve.withAlpha(0.4f)
+                color = CascadeGeometricColor(Mocha.Mauve.withAlpha(0.4f))
                 inset = false
             })
 
@@ -404,11 +400,11 @@ internal class PreUpdateScreen(
             }
 
             on<MouseEvent.Move.Enter> {
-                animateColor(Mocha.Surface0.argb, 0.15f)
+                animateColor(CascadeGeometricColor(Mocha.Surface0.argb), 0.15f)
             }
 
             on<MouseEvent.Move.Exit> {
-                animateColor(Mocha.Base.argb, 0.15f)
+                animateColor(CascadeGeometricColor(Mocha.Base.argb), 0.15f)
             }
 
             attach(right)

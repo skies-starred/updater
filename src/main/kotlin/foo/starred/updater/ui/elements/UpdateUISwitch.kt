@@ -9,6 +9,7 @@ import foo.starred.cascade.constraints.impl.position.AlignPositionConstraint
 import foo.starred.cascade.constraints.impl.size.FixedSizeConstraint
 import foo.starred.cascade.effects.impl.OutlineEffect
 import foo.starred.cascade.events.impl.MouseEvent
+import foo.starred.cascade.graphics.geometry.CascadeGeometricColor
 import foo.starred.cascade.graphics.geometry.CascadeGeometricRadius
 import foo.starred.cascade.primitives.base.impl.IPrimitiveElement
 import foo.starred.cascade.primitives.impl.RoundedRectanglePrimitive
@@ -26,10 +27,10 @@ internal class UpdateUISwitch(
         position = AlignPositionConstraint(PositionAlignment.END, PositionAlignment.CENTER, 0f, 0f)
         size = FixedSizeConstraint(28f, 14f)
         radius = CascadeGeometricRadius(4f)
-        color = if (active) Catppuccin.Mocha.Lavender.argb.brighten(0.75f) else Catppuccin.Mocha.Surface0.argb
+        color = CascadeGeometricColor(if (active) Catppuccin.Mocha.Lavender.argb.brighten(0.75f) else Catppuccin.Mocha.Surface0.argb)
 
         effect(OutlineEffect {
-            color = Catppuccin.Mocha.Surface1.argb
+            color = CascadeGeometricColor(Catppuccin.Mocha.Surface1.argb)
             inset = false
         })
 
@@ -42,12 +43,12 @@ internal class UpdateUISwitch(
 
         on<MouseEvent.Move.Enter> {
             if (active) return@on
-            animateColor(Catppuccin.Mocha.Surface1.argb, 0.15f)
+            animateColor(CascadeGeometricColor(Catppuccin.Mocha.Surface1.argb), 0.15f)
         }
 
         on<MouseEvent.Move.Exit> {
             if (active) return@on
-            animateColor(Catppuccin.Mocha.Surface0.argb, 0.15f)
+            animateColor(CascadeGeometricColor(Catppuccin.Mocha.Surface0.argb), 0.15f)
         }
 
         adopt(roundedRectangle {
@@ -57,7 +58,7 @@ internal class UpdateUISwitch(
             }
             size = FixedSizeConstraint(10f, 10f)
             radius = CascadeGeometricRadius(4f)
-            color = Catppuccin.Mocha.Text.argb
+            color = CascadeGeometricColor(Catppuccin.Mocha.Text.argb)
             interact = false
         })
     }
@@ -67,13 +68,13 @@ internal class UpdateUISwitch(
         active = state
 
         if (animated) {
-            animateColor(if (active) Catppuccin.Mocha.Lavender.argb.brighten(0.75f) else Catppuccin.Mocha.Surface0.argb, 0.25f, CascadeAnimations.EASE_OUT)
+            animateColor(CascadeGeometricColor(if (active) Catppuccin.Mocha.Lavender.argb.brighten(0.75f) else Catppuccin.Mocha.Surface0.argb), 0.25f, CascadeAnimations.EASE_OUT)
             val manager = root.animations
             if (manager != null) knob.animate(manager, if (active) 16f else 2f, 0.25f, CascadeAnimations.EASE_OUT) else knob.snap(if (active) 16f else 2f)
             return
         }
 
-        color = if (active) Catppuccin.Mocha.Lavender.argb.brighten(0.75f) else Catppuccin.Mocha.Surface0.argb
+        color = CascadeGeometricColor(if (active) Catppuccin.Mocha.Lavender.argb.brighten(0.75f) else Catppuccin.Mocha.Surface0.argb)
         knob.snap(if (active) 16f else 2f)
     }
 
