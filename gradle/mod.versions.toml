@@ -1,5 +1,5 @@
 [versions]
 id = "updater"
 name = "Updater"
-version = "1.0.7"
+version = "1.0.8"
 group = "foo.starred"
