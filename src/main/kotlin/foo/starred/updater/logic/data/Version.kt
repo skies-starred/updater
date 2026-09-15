@@ -42,8 +42,9 @@ class Version(val raw: String) : Comparable<Version> {
 
     private fun weight(): Int {
         return when (type) {
+            "r" -> 5
             "" -> 4
-            "r", "rc" -> 3
+            "rc" -> 3
             "b", "beta" -> 2
             "a", "alpha" -> 1
             else -> 0
