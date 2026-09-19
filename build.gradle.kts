@@ -23,13 +23,13 @@ dependencies {
 
     localRuntime(libs.devauth)
 
-    localImplementation(lib["cascade"])
-    localImplementation(lib["snowbird"])
     implementation(lib["fabric-api"])
-
-    implementation(libs.kommand)
     implementation(libs.fabric.loader)
     implementation(libs.fabric.language.kotlin)
+
+    implementation(libs.kommand)
+    implementation(libs.cascade.find())
+    implementation(libs.snowbird.find())
 }
 
 loom {
@@ -37,12 +37,7 @@ loom {
 
     runConfigs.named("client") {
         generateRunConfig = true
-        jvmArguments.addAll(
-            "-Ddevauth.enabled=true",
-            "-Ddevauth.account=main",
-            "-XX:+AllowEnhancedClassRedefinition",
-            "-XX:+IgnoreUnrecognizedVMOptions",
-        )
+        jvmArguments.addAll("-Ddevauth.enabled=true", "-Ddevauth.account=main", "-XX:+AllowEnhancedClassRedefinition", "-XX:+IgnoreUnrecognizedVMOptions")
     }
 
     runConfigs.named("server") {
@@ -93,11 +88,8 @@ tasks {
     }
 }
 
-fun DependencyHandlerScope.localImplementation(dep: Any, config: ExternalModuleDependency.() -> Unit = {}) {
-    val d = create((dep as? Provider<*>)?.get() ?: dep) as ExternalModuleDependency
-    d.config()
-    compileOnly(d)
-    localRuntime(d)
+fun Provider<MinimalExternalModuleDependency>.find(): String {
+    return "${get()}+$minecraft"
 }
 
 operator fun VersionCatalog.get(name: String): Provider<MinimalExternalModuleDependency> {
