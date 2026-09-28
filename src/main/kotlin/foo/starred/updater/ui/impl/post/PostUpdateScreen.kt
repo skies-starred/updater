@@ -1,6 +1,6 @@
 package foo.starred.updater.ui.impl.post
 
-import foo.starred.cascade.animation.data.AnimatableColor.Companion.animateColor
+import foo.starred.cascade.animation.extension.impl.animate
 import foo.starred.cascade.constraints.impl.data.PositionAlignment
 import foo.starred.cascade.constraints.impl.data.PositionAnchor
 import foo.starred.cascade.constraints.impl.position.AlignPositionConstraint
@@ -13,6 +13,7 @@ import foo.starred.cascade.constraints.impl.size.PercentSizeConstraint
 import foo.starred.cascade.effects.impl.OutlineEffect
 import foo.starred.cascade.events.impl.MouseEvent
 import foo.starred.cascade.graphics.geometry.CascadeGeometricColor
+import foo.starred.cascade.graphics.geometry.CascadeGeometricOffset
 import foo.starred.cascade.graphics.geometry.CascadeGeometricRadius
 import foo.starred.cascade.graphics.geometry.CascadeGeometricResolution
 import foo.starred.cascade.primitives.base.impl.IPrimitiveElement
@@ -30,6 +31,7 @@ import foo.starred.updater.logic.source.data.UpdateSourceData
 import foo.starred.updater.ui.core.Catppuccin.Mocha
 import foo.starred.updater.ui.elements.UpdateUISwitch
 import foo.starred.updater.ui.utils.ChangelogUtils
+import kotlin.time.Duration.Companion.milliseconds
 
 internal class PostUpdateScreen(
     private val updates: List<UpdateSourceData> = Main.post
@@ -66,13 +68,14 @@ internal class PostUpdateScreen(
                 wrapper = CascadeTextWrapper
                 text = "<bold><${Mocha.Lavender.argb}>What's New".parse()
                 textSize = 14f
-                position = AlignPositionConstraint(PositionAlignment.START, PositionAlignment.CENTER, 14f, 0f)
+                position = AlignPositionConstraint(PositionAlignment.START, PositionAlignment.CENTER)
+                offset = CascadeGeometricOffset(14f, 0f)
                 color = CascadeGeometricColor(Mocha.Lavender.argb)
             })
         }
 
         val left = roundedRectangle {
-            position = AnchorPositionConstraint({ header }, PositionAnchor.BELOW, 0f, 0f)
+            position = AnchorPositionConstraint({ header }, PositionAnchor.BELOW)
             size = FixedSizeConstraint(414f, 318f)
             color = CascadeGeometricColor(Mocha.Crust.argb)
             radius = CascadeGeometricRadius(0f, 0f, 8f, 0f)
@@ -98,7 +101,8 @@ internal class PostUpdateScreen(
             val i0 = lines.size * CascadeTextWrapper.height(8.5f) + (lines.size - 1) * 2f
 
             val card = roundedRectangle {
-                position = if (last == null) FixedPositionConstraint(7f, 1f) else AnchorPositionConstraint({ last }, PositionAnchor.BELOW, 0f, 10f)
+                position = if (last == null) FixedPositionConstraint(7f, 1f) else AnchorPositionConstraint({ last }, PositionAnchor.BELOW)
+                offset = if (last == null) CascadeGeometricOffset.ZERO else CascadeGeometricOffset(0f, 10f)
                 size = FixedSizeConstraint(384f, 41f + i0)
                 color = CascadeGeometricColor(Mocha.Base.argb)
                 radius = CascadeGeometricRadius(5f)
@@ -120,14 +124,16 @@ internal class PostUpdateScreen(
                     wrapper = CascadeTextWrapper
                     text = "<bold><${Mocha.Lavender.argb}>$name".parse()
                     textSize = 9.5f
-                    position = AlignPositionConstraint(PositionAlignment.START, PositionAlignment.CENTER, 10f, 0f)
+                    position = AlignPositionConstraint(PositionAlignment.START, PositionAlignment.CENTER)
+                    offset = CascadeGeometricOffset(10f, 0f)
                 })
 
                 adopt(text {
                     wrapper = CascadeTextWrapper
                     text = "<${Mocha.Green.argb}>$version1".parse()
                     textSize = 8.5f
-                    position = AlignPositionConstraint(PositionAlignment.END, PositionAlignment.CENTER, -10f, 0f)
+                    position = AlignPositionConstraint(PositionAlignment.END, PositionAlignment.CENTER)
+                    offset = CascadeGeometricOffset(-10f, 0f)
                 })
             }
 
@@ -159,14 +165,14 @@ internal class PostUpdateScreen(
         if (last0 != null) {
             container {
                 size = FixedSizeConstraint(384f, 8f)
-                position = AnchorPositionConstraint({ last0 }, PositionAnchor.BELOW, 0f, 0f)
+                position = AnchorPositionConstraint({ last0 }, PositionAnchor.BELOW)
 
                 attach(scroll)
             }
         }
 
         val right = roundedRectangle {
-            position = AnchorPositionConstraint({ left }, PositionAnchor.RIGHT, 0f, 0f)
+            position = AnchorPositionConstraint({ left }, PositionAnchor.RIGHT)
             size = FixedSizeConstraint(236f, 318f)
             color = CascadeGeometricColor(Mocha.Mantle.argb)
             radius = CascadeGeometricRadius(0f, 0f, 0f, 8f)
@@ -215,11 +221,15 @@ internal class PostUpdateScreen(
             }
 
             on<MouseEvent.Move.Enter> {
-                animateColor(CascadeGeometricColor(Mocha.Surface0.argb), 0.15f)
+                animate(150.milliseconds) {
+                    ::color to CascadeGeometricColor(Mocha.Surface0.argb)
+                }
             }
 
             on<MouseEvent.Move.Exit> {
-                animateColor(CascadeGeometricColor(Mocha.Base.argb), 0.15f)
+                animate(150.milliseconds) {
+                    ::color to CascadeGeometricColor(Mocha.Base.argb)
+                }
             }
 
             attach(right)
@@ -254,7 +264,8 @@ internal class PostUpdateScreen(
                 wrapper = CascadeTextWrapper
                 text = "<bold><${Mocha.Lavender.argb}>Settings".parse()
                 textSize = 9.5f
-                position = AlignPositionConstraint(PositionAlignment.START, PositionAlignment.CENTER, 8f, 0f)
+                position = AlignPositionConstraint(PositionAlignment.START, PositionAlignment.CENTER)
+                offset = CascadeGeometricOffset(8f, 0f)
             })
         }
 
@@ -340,11 +351,15 @@ internal class PostUpdateScreen(
             }
 
             on<MouseEvent.Move.Enter> {
-                animateColor(CascadeGeometricColor(Mocha.Surface0.argb), 0.15f)
+                animate(150.milliseconds) {
+                    ::color to CascadeGeometricColor(Mocha.Surface0.argb)
+                }
             }
 
             on<MouseEvent.Move.Exit> {
-                animateColor(CascadeGeometricColor(Mocha.Base.argb), 0.15f)
+                animate(150.milliseconds) {
+                    ::color to CascadeGeometricColor(Mocha.Base.argb)
+                }
             }
 
             attach(right)
@@ -372,11 +387,15 @@ internal class PostUpdateScreen(
             }
 
             on<MouseEvent.Move.Enter> {
-                animateColor(CascadeGeometricColor(Mocha.Surface0.argb), 0.15f)
+                animate(150.milliseconds) {
+                    ::color to CascadeGeometricColor(Mocha.Surface0.argb)
+                }
             }
 
             on<MouseEvent.Move.Exit> {
-                animateColor(CascadeGeometricColor(Mocha.Base.argb), 0.15f)
+                animate(150.milliseconds) {
+                    ::color to CascadeGeometricColor(Mocha.Base.argb)
+                }
             }
 
             attach(right)
@@ -404,11 +423,15 @@ internal class PostUpdateScreen(
             }
 
             on<MouseEvent.Move.Enter> {
-                animateColor(CascadeGeometricColor(Mocha.Surface0.argb), 0.15f)
+                animate(150.milliseconds) {
+                    ::color to CascadeGeometricColor(Mocha.Surface0.argb)
+                }
             }
 
             on<MouseEvent.Move.Exit> {
-                animateColor(CascadeGeometricColor(Mocha.Base.argb), 0.15f)
+                animate(150.milliseconds) {
+                    ::color to CascadeGeometricColor(Mocha.Base.argb)
+                }
             }
 
             attach(right)
