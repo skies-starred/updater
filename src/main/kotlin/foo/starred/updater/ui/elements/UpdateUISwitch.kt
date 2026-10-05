@@ -78,10 +78,7 @@ internal class UpdateUISwitch(
         if (animated) {
             animate(250.milliseconds, EaseOutEasingInterpolator) {
                 ::color to color1
-            }
-
-            knob.animate(250.milliseconds, EaseOutEasingInterpolator) {
-                ::offset to offset1
+                knob::offset to offset1
             }
 
             return
