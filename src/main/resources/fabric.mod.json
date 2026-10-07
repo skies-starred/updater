@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "${id}",
+  "id": "foo_starred_updater",
   "version": "${version}",
   "name": "${name}",
   "description": "A simple mod update checker.",

@@ -16,9 +16,12 @@ import java.util.concurrent.CopyOnWriteArrayList
 
 object Main : ClientModInitializer {
     private val futures = CopyOnWriteArrayList<CompletableFuture<*>>()
-    val logger: Logger = LoggerFactory.getLogger("updater")
+
+    val logger: Logger = LoggerFactory.getLogger("Updater")
+
     val pre = CopyOnWriteArrayList<UpdateSourceData>()
     val post = CopyOnWriteArrayList<UpdateSourceData>()
+
     var bool: Boolean = false
 
     override fun onInitializeClient() {
