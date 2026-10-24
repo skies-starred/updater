@@ -1,6 +1,6 @@
 package foo.starred.updater.logic.impl
 
-import foo.starred.snowbird.utils.open
+import foo.starred.kontext.abstraction.client.impl.MinecraftClient
 import foo.starred.updater.Main
 import foo.starred.updater.logic.source.data.UpdateSourceData
 import net.fabricmc.loader.api.FabricLoader
@@ -24,7 +24,7 @@ object UpdateDownloader {
     fun get(update: UpdateSourceData): CompletableFuture<Boolean> {
         val url = update.download
         if (url == null) {
-            update.page.open()
+            MinecraftClient.url(update.page)
             return CompletableFuture.completedFuture(true)
         }
 

@@ -1,7 +1,7 @@
 package foo.starred.updater.logic.source.impl
 
 import com.google.gson.JsonParser
-import foo.starred.updater.logic.data.Version
+import foo.starred.kontext.api.version.impl.KontextVersion
 import foo.starred.updater.logic.source.base.IUpdateSource
 import foo.starred.updater.logic.source.data.UpdateSourceData
 import net.fabricmc.loader.api.FabricLoader
@@ -31,7 +31,7 @@ class ModrinthUpdateSource(
 
             val version = versions.firstOrNull { (it.asJsonObject.get("version_type")?.asString ?: "release") == "release" }?.asJsonObject ?: versions[0].asJsonObject
             val tag = version.get("version_number")?.asString ?: return@thenApply null
-            if (Version(tag) <= Version(current)) return@thenApply null
+            if (KontextVersion(tag) <= KontextVersion(current)) return@thenApply null
 
             val body = version.get("changelog")?.asString ?: "No changelog provided."
             val id1 = version.get("id")?.asString ?: ""

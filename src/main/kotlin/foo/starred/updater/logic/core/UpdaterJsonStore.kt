@@ -1,7 +1,7 @@
 package foo.starred.updater.logic.core
 
 import com.mojang.serialization.Codec
-import foo.starred.snowbird.api.storage.AbstractJsonStore
+import foo.starred.kontext.api.storage.AbstractJsonStore
 
 object UpdaterJsonStore : AbstractJsonStore("updater", "config") {
     var skipped: Value<MutableMap<String, String>> = mutableMap("skipped", Codec.STRING, Codec.STRING)

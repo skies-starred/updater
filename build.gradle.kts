@@ -30,7 +30,7 @@ dependencies {
 
     implementation(libs.kommand)
     implementation(libs.cascade.find())
-    implementation(libs.snowbird.find())
+    implementation(libs.kontext.find())
 }
 
 loom {

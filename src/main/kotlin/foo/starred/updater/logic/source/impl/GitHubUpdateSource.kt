@@ -1,7 +1,7 @@
 package foo.starred.updater.logic.source.impl
 
 import com.google.gson.JsonParser
-import foo.starred.updater.logic.data.Version
+import foo.starred.kontext.api.version.impl.KontextVersion
 import foo.starred.updater.logic.source.base.IUpdateSource
 import foo.starred.updater.logic.source.data.UpdateSourceData
 import net.fabricmc.loader.api.FabricLoader
@@ -22,7 +22,7 @@ class GitHubUpdateSource(
 
             val release = releases.firstOrNull { !(it.asJsonObject.get("prerelease")?.asBoolean ?: false) }?.asJsonObject ?: releases[0].asJsonObject
             val tag = release.get("tag_name")?.asString ?: release.get("name")?.asString ?: return@thenApply null
-            if (Version(tag) <= Version(current)) return@thenApply null
+            if (KontextVersion(tag) <= KontextVersion(current)) return@thenApply null
 
             val body = release.get("body")?.asString ?: "No release notes provided."
             val page = release.get("html_url")?.asString ?: "https://github.com/$repo/releases"

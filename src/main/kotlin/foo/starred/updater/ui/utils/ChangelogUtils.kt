@@ -1,6 +1,6 @@
 package foo.starred.updater.ui.utils
 
-import foo.starred.snowbird.api.text.parser.impl.parse
+import foo.starred.kontext.api.text.parser.impl.parse
 import foo.starred.updater.ui.core.Catppuccin.Mocha
 import net.minecraft.network.chat.Component
 

@@ -1,7 +1,7 @@
 package foo.starred.updater.ui.core
 
 object Catppuccin {
-    enum class Mocha(val rgba: Int) {
+    enum class Mocha(rgba: Int) {
         Rosewater(rgba(245, 224, 220)),
         Flamingo(rgba(242, 205, 205)),
         Pink(rgba(245, 194, 231)),

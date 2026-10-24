@@ -24,8 +24,8 @@ import foo.starred.cascade.primitives.impl.TextPrimitive
 import foo.starred.cascade.primitives.impl.TextPrimitive.Companion.text
 import foo.starred.cascade.screen.CascadeScreen
 import foo.starred.cascade.wrappers.text.impl.CascadeTextWrapper
-import foo.starred.snowbird.api.text.parser.impl.parse
-import foo.starred.snowbird.utils.open
+import foo.starred.kontext.abstraction.client.impl.MinecraftClient
+import foo.starred.kontext.api.text.parser.impl.parse
 import foo.starred.updater.Main
 import foo.starred.updater.logic.core.UpdaterJsonStore
 import foo.starred.updater.logic.impl.UpdateDownloader
@@ -350,7 +350,9 @@ internal class PreUpdateScreen(
             })
 
             on<MouseEvent.Press> {
-                for ((_, _, _, _, _, _, page) in updates) page.open()
+                for ((_, _, _, _, _, _, page) in updates) {
+                    MinecraftClient.url(page)
+                }
             }
 
             on<MouseEvent.Move.Enter> {
@@ -386,7 +388,7 @@ internal class PreUpdateScreen(
             })
 
             on<MouseEvent.Press> {
-                "https://www.patreon.com/starredskies".open()
+                MinecraftClient.url("https://www.patreon.com/starredskies")
             }
 
             on<MouseEvent.Move.Enter> {
@@ -422,7 +424,7 @@ internal class PreUpdateScreen(
             })
 
             on<MouseEvent.Press> {
-                "https://discord.gg/starred".open()
+                MinecraftClient.url("https://discord.gg/starred")
             }
 
             on<MouseEvent.Move.Enter> {

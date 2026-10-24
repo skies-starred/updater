@@ -12,7 +12,7 @@ import foo.starred.cascade.graphics.geometry.CascadeGeometricColor
 import foo.starred.cascade.graphics.geometry.CascadeGeometricOffset
 import foo.starred.cascade.graphics.geometry.CascadeGeometricRadius
 import foo.starred.cascade.primitives.impl.RoundedRectanglePrimitive
-import foo.starred.snowbird.utils.brighten
+import foo.starred.kontext.api.format.extension.color.brighten
 import foo.starred.updater.ui.core.Catppuccin
 import kotlin.time.Duration.Companion.milliseconds
 

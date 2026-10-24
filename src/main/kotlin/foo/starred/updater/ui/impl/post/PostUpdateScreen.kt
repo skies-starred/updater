@@ -23,9 +23,9 @@ import foo.starred.cascade.primitives.impl.ScrollablePrimitive.Companion.scrolla
 import foo.starred.cascade.primitives.impl.TextPrimitive.Companion.text
 import foo.starred.cascade.screen.CascadeScreen
 import foo.starred.cascade.wrappers.text.impl.CascadeTextWrapper
-import foo.starred.snowbird.api.text.parser.impl.parse
-import foo.starred.snowbird.internal.misc.DonatorTextReplacer
-import foo.starred.snowbird.utils.open
+import foo.starred.kontext.abstraction.client.impl.MinecraftClient
+import foo.starred.kontext.api.text.parser.impl.parse
+import foo.starred.kontext.core.misc.DonatorTextReplacer
 import foo.starred.updater.Main
 import foo.starred.updater.logic.source.data.UpdateSourceData
 import foo.starred.updater.ui.core.Catppuccin.Mocha
@@ -347,7 +347,9 @@ internal class PostUpdateScreen(
             })
 
             on<MouseEvent.Press> {
-                for ((_, _, _, _, _, _, page) in updates) page.open()
+                for ((_, _, _, _, _, _, page) in updates) {
+                    MinecraftClient.url(page)
+                }
             }
 
             on<MouseEvent.Move.Enter> {
@@ -383,7 +385,7 @@ internal class PostUpdateScreen(
             })
 
             on<MouseEvent.Press> {
-                "https://www.patreon.com/starredskies".open()
+                MinecraftClient.url("https://www.patreon.com/starredskies")
             }
 
             on<MouseEvent.Move.Enter> {
@@ -419,7 +421,7 @@ internal class PostUpdateScreen(
             })
 
             on<MouseEvent.Press> {
-                "https://discord.gg/starred".open()
+                MinecraftClient.url("https://discord.gg/starred")
             }
 
             on<MouseEvent.Move.Enter> {
