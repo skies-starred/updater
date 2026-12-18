@@ -1,8 +1,11 @@
 package foo.starred.updater
 
 import foo.starred.updater.logic.core.UpdaterJsonStore
+import foo.starred.updater.logic.incompatible.data.IncompatibleModData
+import foo.starred.updater.logic.incompatible.impl.IncompatibilityChecker
 import foo.starred.updater.logic.source.base.IUpdateSource
 import foo.starred.updater.logic.source.data.UpdateSourceData
+import foo.starred.updater.ui.impl.incompatible.IncompatibleModScreen
 import foo.starred.updater.ui.impl.post.PostUpdateScreen
 import foo.starred.updater.ui.impl.pre.PreUpdateScreen
 import net.fabricmc.api.ClientModInitializer
@@ -21,11 +24,23 @@ object Main : ClientModInitializer {
 
     val pre = CopyOnWriteArrayList<UpdateSourceData>()
     val post = CopyOnWriteArrayList<UpdateSourceData>()
+    val incompatible = CopyOnWriteArrayList<IncompatibleModData>()
 
     var bool: Boolean = false
 
     override fun onInitializeClient() {
         UpdaterJsonStore.load()
+
+        runCatching {
+            futures += IncompatibilityChecker.check().thenAccept { conflicts ->
+                incompatible.addAll(conflicts)
+            }.exceptionally {
+                logger.error("Failed to check incompatible mods: ${it.message}")
+                null
+            }
+        }.onFailure {
+            logger.error("Failed to initiate incompatibility check: ${it.message}")
+        }
 
         ClientLifecycleEvents.CLIENT_STARTED.register { _ ->
             runCatching {
@@ -38,6 +53,12 @@ object Main : ClientModInitializer {
         ScreenEvents.AFTER_INIT.register { _, screen, _, _ ->
             if (screen !is TitleScreen) return@register
             if (bool) return@register
+
+            if (incompatible.isNotEmpty()) {
+                IncompatibleModScreen(incompatible.toList()).open()
+                incompatible.clear()
+                return@register
+            }
 
             bool = true
             when {
@@ -52,7 +73,6 @@ object Main : ClientModInitializer {
 
         if (previous != version) {
             UpdaterJsonStore.versions.update { put(source.id, version) }
-            UpdaterJsonStore.save()
 
             runCatching {
                 futures += source.check(previous ?: "0.0.0").thenAccept { update ->

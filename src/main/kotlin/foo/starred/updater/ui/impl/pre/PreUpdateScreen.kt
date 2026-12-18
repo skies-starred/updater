@@ -30,7 +30,7 @@ import foo.starred.updater.Main
 import foo.starred.updater.logic.core.UpdaterJsonStore
 import foo.starred.updater.logic.impl.UpdateDownloader
 import foo.starred.updater.logic.source.data.UpdateSourceData
-import foo.starred.updater.ui.core.Catppuccin.Mocha
+import foo.starred.updater.ui.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.updater.ui.utils.ChangelogUtils
 import java.util.concurrent.CompletableFuture
 import kotlin.time.Duration.Companion.milliseconds
@@ -47,11 +47,11 @@ internal class PreUpdateScreen(
         val main = roundedRectangle {
             position = CenterPositionConstraint()
             size = FixedSizeConstraint(650f, 350f)
-            color = CascadeGeometricColor(Mocha.Crust.argb)
+            color = CascadeGeometricColor(MochaColorScheme.Crust.argb)
             radius = CascadeGeometricRadius(8f)
 
             effect(OutlineEffect {
-                color = CascadeGeometricColor(Mocha.Surface0.argb)
+                color = CascadeGeometricColor(MochaColorScheme.Surface0.argb)
                 inset = false
             })
 
@@ -61,33 +61,33 @@ internal class PreUpdateScreen(
         val header = roundedRectangle {
             position = FixedPositionConstraint(0f, 0f)
             size = FixedSizeConstraint(650f, 32f)
-            color = CascadeGeometricColor(Mocha.Mantle.argb)
+            color = CascadeGeometricColor(MochaColorScheme.Mantle.argb)
             radius = CascadeGeometricRadius(8f, 8f, 0f, 0f)
 
             effect(OutlineEffect {
-                color = CascadeGeometricColor(Mocha.Surface0.argb)
+                color = CascadeGeometricColor(MochaColorScheme.Surface0.argb)
                 inset = false
             })
 
             attach(main)
             adopt(text {
                 wrapper = CascadeTextWrapper
-                text = "<bold><${Mocha.Lavender.argb}>Mod Updates".parse()
+                text = "<bold><${MochaColorScheme.Lavender.argb}>Mod Updates".parse()
                 textSize = 14f
                 position = AlignPositionConstraint(PositionAlignment.START, PositionAlignment.CENTER)
                 offset = CascadeGeometricOffset(14f, 0f)
-                color = CascadeGeometricColor(Mocha.Lavender.argb)
+                color = CascadeGeometricColor(MochaColorScheme.Lavender.argb)
             })
         }
 
         val left = roundedRectangle {
             position = AnchorPositionConstraint({ header }, PositionAnchor.BELOW)
             size = FixedSizeConstraint(414f, 318f)
-            color = CascadeGeometricColor(Mocha.Crust.argb)
+            color = CascadeGeometricColor(MochaColorScheme.Crust.argb)
             radius = CascadeGeometricRadius(0f, 0f, 8f, 0f)
 
             effect(OutlineEffect {
-                color = CascadeGeometricColor(Mocha.Surface0.argb)
+                color = CascadeGeometricColor(MochaColorScheme.Surface0.argb)
                 inset = false
             })
 
@@ -101,7 +101,7 @@ internal class PreUpdateScreen(
         }
 
         var last0: IPrimitiveElement<*>? = null
-        for ((_, name, version, version1, changelog) in updates) {
+        for ((_, name, _, version1, changelog) in updates) {
             val last = last0
             val lines = ChangelogUtils.parse(changelog)
             val i0 = lines.size * CascadeTextWrapper.height(8.5f) + (lines.size - 1) * 2f
@@ -110,11 +110,11 @@ internal class PreUpdateScreen(
                 position = if (last == null) FixedPositionConstraint(7f, 1f) else AnchorPositionConstraint({ last }, PositionAnchor.BELOW)
                 offset = if (last == null) CascadeGeometricOffset.ZERO else CascadeGeometricOffset(0f, 10f)
                 size = FixedSizeConstraint(384f, 41f + i0)
-                color = CascadeGeometricColor(Mocha.Base.argb)
+                color = CascadeGeometricColor(MochaColorScheme.Base.argb)
                 radius = CascadeGeometricRadius(5f)
 
                 effect(OutlineEffect {
-                    color = CascadeGeometricColor(Mocha.Surface0.argb)
+                    color = CascadeGeometricColor(MochaColorScheme.Surface0.argb)
                     inset = false
                 })
 
@@ -128,7 +128,7 @@ internal class PreUpdateScreen(
                 attach(card)
                 adopt(text {
                     wrapper = CascadeTextWrapper
-                    text = "<bold><${Mocha.Lavender.argb}>$name".parse()
+                    text = "<bold><${MochaColorScheme.Lavender.argb}>$name".parse()
                     textSize = 9.5f
                     position = AlignPositionConstraint(PositionAlignment.START, PositionAlignment.CENTER)
                     offset = CascadeGeometricOffset(10f, 0f)
@@ -136,7 +136,7 @@ internal class PreUpdateScreen(
 
                 adopt(text {
                     wrapper = CascadeTextWrapper
-                    text = "<${Mocha.Green.argb}>$version1".parse()
+                    text = "<${MochaColorScheme.Green.argb}>$version1".parse()
                     textSize = 8.5f
                     position = AlignPositionConstraint(PositionAlignment.END, PositionAlignment.CENTER)
                     offset = CascadeGeometricOffset(-10f, 0f)
@@ -146,7 +146,7 @@ internal class PreUpdateScreen(
             roundedRectangle {
                 position = FixedPositionConstraint(0f, 24f)
                 size = MixedSizeConstraint(PercentSizeConstraint(100f, 0f), FixedSizeConstraint(0f, 1f))
-                color = CascadeGeometricColor(Mocha.Surface0.argb)
+                color = CascadeGeometricColor(MochaColorScheme.Surface0.argb)
 
                 attach(card)
             }
@@ -161,7 +161,7 @@ internal class PreUpdateScreen(
                     texts = lines
                     textSize = 8.5f
                     position = FixedPositionConstraint(8f, 8f)
-                    color = CascadeGeometricColor(Mocha.Text.argb)
+                    color = CascadeGeometricColor(MochaColorScheme.Text.argb)
                 })
             }
 
@@ -180,11 +180,11 @@ internal class PreUpdateScreen(
         val right = roundedRectangle {
             position = AnchorPositionConstraint({ left }, PositionAnchor.RIGHT)
             size = FixedSizeConstraint(236f, 318f)
-            color = CascadeGeometricColor(Mocha.Mantle.argb)
+            color = CascadeGeometricColor(MochaColorScheme.Mantle.argb)
             radius = CascadeGeometricRadius(0f, 0f, 0f, 8f)
 
             effect(OutlineEffect {
-                color = CascadeGeometricColor(Mocha.Surface0.argb)
+                color = CascadeGeometricColor(MochaColorScheme.Surface0.argb)
                 inset = false
             })
 
@@ -194,18 +194,18 @@ internal class PreUpdateScreen(
         roundedRectangle {
             position = FixedPositionConstraint(8f, 8f)
             size = FixedSizeConstraint(220f, 24f)
-            color = CascadeGeometricColor(Mocha.Base.argb)
+            color = CascadeGeometricColor(MochaColorScheme.Base.argb)
             radius = CascadeGeometricRadius(5f)
 
             effect(OutlineEffect {
-                color = CascadeGeometricColor(Mocha.Surface0.argb)
+                color = CascadeGeometricColor(MochaColorScheme.Surface0.argb)
                 inset = false
             })
 
             attach(right)
             adopt(text {
                 wrapper = CascadeTextWrapper
-                text = "<bold><${Mocha.Lavender.argb}>Available Updates: <${Mocha.Subtext0.argb}>${updates.size} ${if (updates.size == 1) "mod" else "mods"}".parse()
+                text = "<bold><${MochaColorScheme.Lavender.argb}>Available Updates: <${MochaColorScheme.Subtext0.argb}>${updates.size} ${if (updates.size == 1) "mod" else "mods"}".parse()
                 textSize = 8.5f
                 position = CenterPositionConstraint()
             })
@@ -214,11 +214,11 @@ internal class PreUpdateScreen(
         roundedRectangle {
             position = FixedPositionConstraint(8f, 38f)
             size = FixedSizeConstraint(220f, 26f)
-            color = CascadeGeometricColor(Mocha.Base.argb)
+            color = CascadeGeometricColor(MochaColorScheme.Base.argb)
             radius = CascadeGeometricRadius(5f)
 
             effect(OutlineEffect {
-                color = CascadeGeometricColor(Mocha.Green.withAlpha(0.6f))
+                color = CascadeGeometricColor(MochaColorScheme.Green.alpha(0.6f))
                 inset = false
             })
 
@@ -226,24 +226,24 @@ internal class PreUpdateScreen(
                 if (downloading) return@on
 
                 downloading = true
-                update.text = "<${Mocha.Green.argb}>Downloading...".parse()
+                update.text = "<${MochaColorScheme.Green.argb}>Downloading...".parse()
 
                 val futures = updates.map { UpdateDownloader.get(it) }
                 CompletableFuture.allOf(*futures.toTypedArray()).thenAccept {
                     downloading = false
-                    update.text = if (futures.all { runCatching { it.join() }.getOrDefault(false) }) "<${Mocha.Green.argb}>Downloaded! (Restart)".parse() else "<${Mocha.Red.argb}>Download Failed!".parse()
+                    update.text = if (futures.all { runCatching { it.join() }.getOrDefault(false) }) "<${MochaColorScheme.Green.argb}>Downloaded! (Restart)".parse() else "<${MochaColorScheme.Red.argb}>Download Failed!".parse()
                 }
             }
 
             on<MouseEvent.Move.Enter> {
                 animate(150.milliseconds) {
-                    ::color to CascadeGeometricColor(Mocha.Surface0.argb)
+                    ::color to CascadeGeometricColor(MochaColorScheme.Surface0.argb)
                 }
             }
 
             on<MouseEvent.Move.Exit> {
                 animate(150.milliseconds) {
-                    ::color to CascadeGeometricColor(Mocha.Base.argb)
+                    ::color to CascadeGeometricColor(MochaColorScheme.Base.argb)
                 }
             }
 
@@ -252,7 +252,7 @@ internal class PreUpdateScreen(
                 val bool = updates.any { it.download != null }
 
                 wrapper = CascadeTextWrapper
-                text = "<bold><${Mocha.Green.argb}>${if (bool) "Update Now" else "Download Releases"}".parse()
+                text = "<bold><${MochaColorScheme.Green.argb}>${if (bool) "Update Now" else "Download Releases"}".parse()
                 textSize = 9.5f
                 position = CenterPositionConstraint()
             }.also { update = it })
@@ -261,11 +261,11 @@ internal class PreUpdateScreen(
         roundedRectangle {
             position = FixedPositionConstraint(8f, 70f)
             size = FixedSizeConstraint(220f, 24f)
-            color = CascadeGeometricColor(Mocha.Base.argb)
+            color = CascadeGeometricColor(MochaColorScheme.Base.argb)
             radius = CascadeGeometricRadius(5f)
 
             effect(OutlineEffect {
-                color = CascadeGeometricColor(Mocha.Peach.withAlpha(0.4f))
+                color = CascadeGeometricColor(MochaColorScheme.Peach.alpha(0.4f))
                 inset = false
             })
 
@@ -275,20 +275,20 @@ internal class PreUpdateScreen(
 
             on<MouseEvent.Move.Enter> {
                 animate(150.milliseconds) {
-                    ::color to CascadeGeometricColor(Mocha.Surface0.argb)
+                    ::color to CascadeGeometricColor(MochaColorScheme.Surface0.argb)
                 }
             }
 
             on<MouseEvent.Move.Exit> {
                 animate(150.milliseconds) {
-                    ::color to CascadeGeometricColor(Mocha.Base.argb)
+                    ::color to CascadeGeometricColor(MochaColorScheme.Base.argb)
                 }
             }
 
             attach(right)
             adopt(text {
                 wrapper = CascadeTextWrapper
-                text = "<${Mocha.Peach.argb}>Remind Later".parse()
+                text = "<${MochaColorScheme.Peach.argb}>Remind Later".parse()
                 textSize = 9f
                 position = CenterPositionConstraint()
             })
@@ -297,42 +297,41 @@ internal class PreUpdateScreen(
         roundedRectangle {
             position = FixedPositionConstraint(8f, 100f)
             size = FixedSizeConstraint(220f, 24f)
-            color = CascadeGeometricColor(Mocha.Base.argb)
+            color = CascadeGeometricColor(MochaColorScheme.Base.argb)
             radius = CascadeGeometricRadius(5f)
 
             effect(OutlineEffect {
-                color = CascadeGeometricColor(Mocha.Red.withAlpha(0.4f))
+                color = CascadeGeometricColor(MochaColorScheme.Red.alpha(0.4f))
                 inset = false
             })
 
             on<MouseEvent.Press> {
                 if (skipping) {
                     for ((id, _, _, new) in updates) UpdaterJsonStore.skipped.update { put(id, new) }
-                    UpdaterJsonStore.save()
                     onClose()
                     return@on
                 }
 
                 skipping = true
-                skip.text = "<${Mocha.Red.argb}>Confirm Skip?".parse()
+                skip.text = "<${MochaColorScheme.Red.argb}>Confirm Skip?".parse()
             }
 
             on<MouseEvent.Move.Enter> {
                 animate(150.milliseconds) {
-                    ::color to CascadeGeometricColor(Mocha.Surface0.argb)
+                    ::color to CascadeGeometricColor(MochaColorScheme.Surface0.argb)
                 }
             }
 
             on<MouseEvent.Move.Exit> {
                 animate(150.milliseconds) {
-                    ::color to CascadeGeometricColor(Mocha.Base.argb)
+                    ::color to CascadeGeometricColor(MochaColorScheme.Base.argb)
                 }
             }
 
             attach(right)
             adopt(text {
                 wrapper = CascadeTextWrapper
-                text = "<${Mocha.Red.argb}>Skip Versions".parse()
+                text = "<${MochaColorScheme.Red.argb}>Skip Versions".parse()
                 textSize = 9f
                 position = CenterPositionConstraint()
             }.also { skip = it })
@@ -341,11 +340,11 @@ internal class PreUpdateScreen(
         roundedRectangle {
             position = FixedPositionConstraint(8f, 222f)
             size = FixedSizeConstraint(220f, 24f)
-            color = CascadeGeometricColor(Mocha.Base.argb)
+            color = CascadeGeometricColor(MochaColorScheme.Base.argb)
             radius = CascadeGeometricRadius(5f)
 
             effect(OutlineEffect {
-                color = CascadeGeometricColor(Mocha.Surface0.argb)
+                color = CascadeGeometricColor(MochaColorScheme.Surface0.argb)
                 inset = false
             })
 
@@ -357,20 +356,20 @@ internal class PreUpdateScreen(
 
             on<MouseEvent.Move.Enter> {
                 animate(150.milliseconds) {
-                    ::color to CascadeGeometricColor(Mocha.Surface0.argb)
+                    ::color to CascadeGeometricColor(MochaColorScheme.Surface0.argb)
                 }
             }
 
             on<MouseEvent.Move.Exit> {
                 animate(150.milliseconds) {
-                    ::color to CascadeGeometricColor(Mocha.Base.argb)
+                    ::color to CascadeGeometricColor(MochaColorScheme.Base.argb)
                 }
             }
 
             attach(right)
             adopt(text {
                 wrapper = CascadeTextWrapper
-                text = "<${Mocha.Subtext0.argb}>View on Web".parse()
+                text = "<${MochaColorScheme.Subtext0.argb}>View on Web".parse()
                 textSize = 8.5f
                 position = CenterPositionConstraint()
             })
@@ -379,11 +378,11 @@ internal class PreUpdateScreen(
         roundedRectangle {
             position = FixedPositionConstraint(8f, 252f)
             size = FixedSizeConstraint(220f, 24f)
-            color = CascadeGeometricColor(Mocha.Base.argb)
+            color = CascadeGeometricColor(MochaColorScheme.Base.argb)
             radius = CascadeGeometricRadius(5f)
 
             effect(OutlineEffect {
-                color = CascadeGeometricColor(Mocha.Peach.withAlpha(0.4f))
+                color = CascadeGeometricColor(MochaColorScheme.Peach.alpha(0.4f))
                 inset = false
             })
 
@@ -393,20 +392,20 @@ internal class PreUpdateScreen(
 
             on<MouseEvent.Move.Enter> {
                 animate(150.milliseconds) {
-                    ::color to CascadeGeometricColor(Mocha.Surface0.argb)
+                    ::color to CascadeGeometricColor(MochaColorScheme.Surface0.argb)
                 }
             }
 
             on<MouseEvent.Move.Exit> {
                 animate(150.milliseconds) {
-                    ::color to CascadeGeometricColor(Mocha.Base.argb)
+                    ::color to CascadeGeometricColor(MochaColorScheme.Base.argb)
                 }
             }
 
             attach(right)
             adopt(text {
                 wrapper = CascadeTextWrapper
-                text = "<${Mocha.Peach.argb}>Support on Patreon".parse()
+                text = "<${MochaColorScheme.Peach.argb}>Support on Patreon".parse()
                 textSize = 9f
                 position = CenterPositionConstraint()
             })
@@ -415,11 +414,11 @@ internal class PreUpdateScreen(
         roundedRectangle {
             position = FixedPositionConstraint(8f, 282f)
             size = FixedSizeConstraint(220f, 24f)
-            color = CascadeGeometricColor(Mocha.Base.argb)
+            color = CascadeGeometricColor(MochaColorScheme.Base.argb)
             radius = CascadeGeometricRadius(5f)
 
             effect(OutlineEffect {
-                color = CascadeGeometricColor(Mocha.Mauve.withAlpha(0.4f))
+                color = CascadeGeometricColor(MochaColorScheme.Mauve.alpha(0.4f))
                 inset = false
             })
 
@@ -429,20 +428,20 @@ internal class PreUpdateScreen(
 
             on<MouseEvent.Move.Enter> {
                 animate(150.milliseconds) {
-                    ::color to CascadeGeometricColor(Mocha.Surface0.argb)
+                    ::color to CascadeGeometricColor(MochaColorScheme.Surface0.argb)
                 }
             }
 
             on<MouseEvent.Move.Exit> {
                 animate(150.milliseconds) {
-                    ::color to CascadeGeometricColor(Mocha.Base.argb)
+                    ::color to CascadeGeometricColor(MochaColorScheme.Base.argb)
                 }
             }
 
             attach(right)
             adopt(text {
                 wrapper = CascadeTextWrapper
-                text = "<${Mocha.Mauve.argb}>Join Discord".parse()
+                text = "<${MochaColorScheme.Mauve.argb}>Join Discord".parse()
                 textSize = 9f
                 position = CenterPositionConstraint()
             })
