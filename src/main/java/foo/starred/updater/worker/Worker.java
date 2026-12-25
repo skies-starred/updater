@@ -6,7 +6,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.concurrent.locks.LockSupport;
 
 public class Worker {
-    public static void main(String[] args) {
+    static void main(String[] args) {
         if (args.length < 4) return;
 
         long pid = Long.parseLong(args[0]);
@@ -14,11 +14,10 @@ public class Worker {
         String update = args[2];
         String target = args[3];
 
-        ProcessHandle.of(pid).ifPresent(process -> {
-            while (process.isAlive()) {
-                LockSupport.parkNanos(150_000_000);
-            }
-        });
+        ProcessHandle process = ProcessHandle.of(pid).orElse(null);
+        while (process != null && process.isAlive()) {
+            LockSupport.parkNanos(150_000_000L);
+        }
 
         LockSupport.parkNanos(2_000_000_000L);
         File file0 = old.isEmpty() ? null : unlock(new File(old));
@@ -33,13 +32,13 @@ public class Worker {
                 Files.move(file1.toPath(), file2.toPath(), StandardCopyOption.REPLACE_EXISTING);
                 return;
             } catch (Exception ignored) {
-                LockSupport.parkNanos(200_000_000);
+                LockSupport.parkNanos(200_000_000L);
             }
         }
     }
 
     private static File unlock(File file) {
-        while (file.exists() && !file.renameTo(file)) LockSupport.parkNanos(500_000_000);
+        while (file.exists() && !file.renameTo(file)) LockSupport.parkNanos(500_000_000L);
         return file;
     }
 }
